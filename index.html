@@ -1,0 +1,1050 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Rosticería Los Gavilanes</title>
+    <meta name="description"
+        content="Rosticería Los Gavilanes — tu local de confianza para pollo rostizado, piernas de pavo, pescuesos, tortillas y refrescos en Nextlalpan.">
+    <meta name="theme-color" content="#991b1b" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#0b1612" media="(prefers-color-scheme: dark)">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Los Gavilanes">
+    <meta name="format-detection" content="telephone=no">
+    <link rel="icon" href="favicon.ico" sizes="any">
+    <meta name="theme-color" content="#991b1b" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#0b1612" media="(prefers-color-scheme: dark)">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Los Gavilanes">
+    <meta name="format-detection" content="telephone=no">
+    <link rel="icon" href="favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="apple-touch-icon" href="favicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preload" as="image" href="hero_gavilan_bg.jpg" fetchpriority="high">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #e11d48;
+            /* Red for food/chicken */
+            --primary-hover: #be123c;
+            --dark: #1f2937;
+            --light: #fffbeb;
+            /* Warm yellow tint for background */
+            --glass-bg: rgba(255, 255, 255, 0.9);
+            --glass-border: rgba(255, 255, 255, 0.4);
+            --box-shadow: 0 10px 40px 0 rgba(0, 0, 0, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            -webkit-text-size-adjust: 100%;
+            text-size-adjust: 100%;
+            overflow-x: hidden;
+            overflow-x: clip;
+        }
+
+        body {
+            background-color: var(--light);
+            color: var(--dark);
+            min-height: 100vh;
+            min-height: 100svh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+            overflow-x: clip;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        a,
+        button,
+        [role="button"] {
+            touch-action: manipulation;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .hero {
+            position: relative;
+            height: auto;
+            min-height: 70vh;
+            min-height: clamp(520px, 74svh, 760px);
+            padding: calc(114px + env(safe-area-inset-top, 0px)) max(20px, env(safe-area-inset-right, 20px)) 56px max(20px, env(safe-area-inset-left, 20px));
+            background-image: url('hero_gavilan_bg.jpg');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(31, 41, 55, 0.25), rgba(153, 27, 27, 0.2));
+        }
+
+        .glass-card {
+            position: relative;
+            z-index: 4;
+            background: var(--glass-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border);
+            border-radius: 30px;
+            padding: clamp(26px, 4.5vw, 50px) clamp(18px, 4vw, 48px);
+            max-width: 700px;
+            width: 100%;
+            text-align: center;
+            box-shadow: var(--box-shadow);
+            transform: translateY(0);
+            animation: slideUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(28px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .badge {
+            display: inline-block;
+            background-color: #fef08a;
+            color: #854d0e;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: clamp(0.76rem, 1.4vw, 0.9rem);
+            font-weight: 600;
+            margin-bottom: 16px;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            line-height: 1.35;
+        }
+
+        h1 {
+            font-size: clamp(2.1rem, 5.5vw, 3.5rem);
+            color: var(--primary);
+            margin-bottom: 14px;
+            font-weight: 700;
+            line-height: 1.1;
+            text-wrap: balance;
+        }
+
+        .rating {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: #d97706;
+            font-weight: 600;
+            font-size: clamp(0.98rem, 1.8vw, 1.1rem);
+            margin-bottom: 20px;
+        }
+
+        p.description {
+            font-size: clamp(1rem, 2.2vw, 1.2rem);
+            color: #4b5563;
+            line-height: 1.6;
+            margin-bottom: clamp(24px, 4vw, 34px);
+            text-wrap: pretty;
+        }
+
+        .cta-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            background-color: var(--primary);
+            color: white;
+            text-decoration: none;
+            padding: 14px 28px;
+            min-height: 48px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.05rem;
+            transition: transform 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease;
+            box-shadow: 0 8px 25px rgba(225, 29, 72, 0.3);
+        }
+
+        .cta-button:active {
+            transform: scale(0.98);
+        }
+
+        @media (hover: hover) and (pointer: fine) {
+            .cta-button:hover {
+                background-color: var(--primary-hover);
+                transform: translateY(-3px);
+                box-shadow: 0 12px 30px rgba(225, 29, 72, 0.4);
+            }
+        }
+
+        .content-section {
+            padding: clamp(44px, 6vw, 84px) max(20px, env(safe-area-inset-right, 20px)) clamp(44px, 6vw, 76px) max(20px, env(safe-area-inset-left, 20px));
+            max-width: 1200px;
+            width: 100%;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1.38fr);
+            gap: clamp(24px, 4vw, 48px);
+            align-items: center;
+        }
+
+        .info-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 22px;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: 22px;
+            padding: 24px 28px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.3s ease, border-color 0.3s ease;
+            border-left: 4px solid transparent;
+        }
+
+        @media (hover: hover) and (pointer: fine) {
+            .info-item:hover {
+                transform: translateX(8px);
+                box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+                border-left-color: var(--primary);
+            }
+        }
+
+        .info-icon {
+            background: #ffe4e6;
+            color: #be123c;
+            width: 58px;
+            height: 58px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-size: 1.75rem;
+        }
+
+        .info-item:nth-child(2) .info-icon {
+            background: #ffedd5;
+            color: #c2410c;
+        }
+
+        .info-item:nth-child(3) .info-icon {
+            background: #dcfce7;
+            color: #15803d;
+        }
+
+        .info-text {
+            min-width: 0;
+        }
+
+        .info-text h3 {
+            font-size: 1.25rem;
+            margin-bottom: 6px;
+            color: #111827;
+        }
+
+        .info-text p {
+            color: #6b7280;
+            line-height: 1.5;
+            font-size: 1.04rem;
+        }
+
+        .map-wrapper {
+            position: relative;
+            padding: 10px;
+            background: white;
+            border-radius: 28px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15);
+            width: 100%;
+        }
+
+        .map-container {
+            border-radius: 20px;
+            overflow: hidden;
+            height: 480px;
+            position: relative;
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            display: block;
+            filter: contrast(1.05) saturate(1.1);
+            transition: filter 0.3s ease;
+        }
+
+        @media (hover: hover) and (pointer: fine) {
+            .map-container:hover iframe {
+                filter: contrast(1.1) saturate(1.2);
+            }
+        }
+
+        footer {
+            text-align: center;
+            padding: 36px max(20px, env(safe-area-inset-right, 20px)) calc(44px + env(safe-area-inset-bottom, 0px)) max(20px, env(safe-area-inset-left, 20px));
+            color: #6b7280;
+            font-size: 1rem;
+            margin-top: auto;
+            background: white;
+            border-top: 1px solid #e5e7eb;
+        }
+
+        .footer-logo {
+            font-size: 1.45rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .products-section {
+            background: linear-gradient(135deg, #fff1f2, #fff7ed);
+            padding: clamp(48px, 6vw, 80px) max(20px, env(safe-area-inset-right, 20px)) clamp(52px, 6vw, 80px) max(20px, env(safe-area-inset-left, 20px));
+            border-top: 1px solid #fecdd3;
+        }
+
+        .products-inner {
+            max-width: 1200px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        .products-title {
+            font-size: clamp(1.75rem, 4vw, 2.5rem);
+            font-weight: 700;
+            color: var(--dark);
+            text-align: center;
+            margin-bottom: 10px;
+            text-wrap: balance;
+        }
+
+        .products-subtitle {
+            text-align: center;
+            color: #6b7280;
+            font-size: clamp(1rem, 2vw, 1.2rem);
+            margin-bottom: clamp(28px, 4vw, 48px);
+            text-wrap: pretty;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 24px;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 24px;
+            padding: 34px 26px;
+            text-align: center;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.3s ease, border-color 0.3s ease;
+            border-bottom: 4px solid transparent;
+        }
+
+        @media (hover: hover) and (pointer: fine) {
+            .product-card:hover {
+                transform: translateY(-8px);
+                box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+                border-bottom-color: var(--primary);
+            }
+        }
+
+        .product-emoji {
+            font-size: 3.3rem;
+            margin-bottom: 14px;
+            line-height: 1;
+        }
+
+        .product-card h3 {
+            font-size: 1.28rem;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 10px;
+        }
+
+        .product-card p {
+            color: #6b7280;
+            font-size: 1rem;
+            line-height: 1.5;
+        }
+    
+.theme-toggle{position:fixed;top:max(12px,calc(env(safe-area-inset-top,0px) + 8px));right:max(12px,calc(env(safe-area-inset-right,0px) + 8px));z-index:1000;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;background:#fff;color:#881337;border:2px solid #be123c;border-radius:30px;padding:10px 16px;cursor:pointer;font-size:15px;font-weight:700;box-shadow:0 4px 16px #0004;transition:transform .2s ease,box-shadow .2s ease,background .2s ease}
+.theme-toggle:active{transform:scale(.97)}
+.theme-toggle:focus-visible{outline:3px solid #facc15;outline-offset:3px}
+:root[data-theme="dark"]{color-scheme:dark;--primary:#fb7185;--primary-hover:#e11d48;--dark:#f8fafc;--light:#0f172a;--glass-bg:rgba(25,35,55,.96);--glass-border:#475569;--box-shadow:0 10px 40px #0006}
+:root[data-theme="dark"] .info-item,:root[data-theme="dark"] .product-card,:root[data-theme="dark"] .map-wrapper,:root[data-theme="dark"] footer{background:#1e293b;color:#f8fafc}
+:root[data-theme="dark"] .products-section{background:linear-gradient(135deg,#111827,#292035);border-top-color:#475569}
+:root[data-theme="dark"] .info-text h3,:root[data-theme="dark"] .product-card h3,:root[data-theme="dark"] .products-title{color:#f8fafc}
+:root[data-theme="dark"] .info-text p,:root[data-theme="dark"] .product-card p,:root[data-theme="dark"] .products-subtitle,:root[data-theme="dark"] footer{color:#cbd5e1}
+:root[data-theme="dark"] p.description{color:#e2e8f0}
+:root[data-theme="dark"] .rating{color:#fbbf24}
+:root[data-theme="dark"] footer{border-top-color:#475569}
+:root[data-theme="dark"] .theme-toggle{background:#1e293b;color:#fff;border-color:#fda4af}
+:root[data-theme="dark"] .cta-button{background:#be123c;color:#fff}
+:root[data-theme="dark"] .cta-button:hover{background:#9f1239}
+
+/* Diciembre: Navidad, posadas, luces, nieve y fiestas de fin de año */
+:root[data-december="on"]{--primary:#dc2626;--primary-hover:#b91c1c;--light:#fdfbf7;--dark:#14281d;--glass-bg:rgba(255,253,248,.94);--glass-border:rgba(251,191,36,.55)}
+.december-ribbon{display:none;padding:16px max(20px,env(safe-area-inset-right,20px)) 16px max(20px,env(safe-area-inset-left,20px));text-align:center;background:linear-gradient(90deg,#991b1b,#14532d,#991b1b);color:#fef9c3;font-weight:700;font-size:clamp(14px,2.1vw,20px);line-height:1.45;border-top:2px solid #fbbf24;border-bottom:3px solid #f59e0b;box-shadow:0 6px 20px rgba(20,83,45,.28);letter-spacing:.25px;text-wrap:balance}
+:root[data-december="on"] .december-ribbon{display:block}
+
+/* Serie de luces navideñas en la parte superior del Hero */
+.christmas-lights{display:none;position:absolute;top:env(safe-area-inset-top,0px);left:0;right:0;z-index:3;justify-content:space-around;padding:0 max(12px,env(safe-area-inset-right,12px)) 0 max(12px,env(safe-area-inset-left,12px));pointer-events:none;overflow:hidden;height:52px}
+:root[data-december="on"] .christmas-lights{display:flex}
+.christmas-lights::before{content:'';position:absolute;top:8px;left:0;right:0;height:3px;background:rgba(20,83,45,.85);box-shadow:0 1px 4px rgba(0,0,0,.4)}
+.light-bulb{position:relative;top:10px;width:14px;height:22px;border-radius:50% 50% 55% 55%;background:var(--bulb-color,#fbbf24);box-shadow:0 0 12px 3px var(--bulb-color,#fbbf24);animation:twinkle 2.2s ease-in-out infinite alternate}
+.light-bulb::before{content:'';position:absolute;top:-5px;left:3px;width:8px;height:6px;border-radius:2px 2px 0 0;background:#1f2937}
+.light-bulb:nth-child(even){animation-delay:.7s}
+.light-bulb:nth-child(3n){animation-delay:1.3s}
+@keyframes twinkle{0%{opacity:.55;transform:scale(.94);filter:brightness(.85)}100%{opacity:1;transform:scale(1.06);filter:brightness(1.25)}}
+
+.december-decoration{display:none;position:absolute;z-index:2;left:0;right:0;top:calc(50px + env(safe-area-inset-top,0px));pointer-events:none;justify-content:space-around;padding:0 max(10px,env(safe-area-inset-right,10px)) 0 max(10px,env(safe-area-inset-left,10px));font-size:clamp(22px,3.6vw,40px);filter:drop-shadow(0 4px 8px rgba(0,0,0,.55))}
+:root[data-december="on"] .december-decoration{display:flex}
+.december-decoration span{animation:float-winter 4s ease-in-out infinite alternate}
+.december-decoration span:nth-child(even){animation-delay:1.2s}
+@keyframes float-winter{0%{transform:translateY(0) rotate(-6deg)}100%{transform:translateY(8px) rotate(6deg)}}
+
+:root[data-december="on"] .hero::before{background:linear-gradient(135deg,rgba(15,41,28,.18),rgba(153,27,27,.14),rgba(15,23,42,.22))}
+:root[data-december="on"] .glass-card{border:2px solid rgba(251,191,36,.6);box-shadow:0 18px 50px rgba(20,40,29,.35)}
+:root[data-december="on"] .products-section{background:linear-gradient(135deg,#fef2f2,#f0fdf4,#fefce8);border-top:2px solid #dc2626}
+:root[data-december="on"] .badge{background:linear-gradient(135deg,#14532d,#166534);color:#fef08a;border:1px solid #fbbf24;box-shadow:0 2px 10px rgba(20,83,45,.25)}
+:root[data-december="on"] .rating{color:#b45309}
+:root[data-december="on"] .cta-button{background:linear-gradient(135deg,#dc2626,#b91c1c);color:#fff;box-shadow:0 8px 25px rgba(185,28,28,.4)}
+:root[data-december="on"] .cta-button:hover{background:linear-gradient(135deg,#b91c1c,#991b1b)}
+:root[data-december="on"] .hero-cta-actions .cta-maps{background:#14532d;border:1px solid #fbbf24}
+:root[data-december="on"] .hero-cta-actions .cta-maps:hover{background:#0f3d24}
+:root[data-december="on"] .info-icon{background:#fee2e2;color:#b91c1c;border:1px solid #fecaca}
+:root[data-december="on"] .info-item:nth-child(2) .info-icon{background:#dcfce7;color:#15803d;border:1px solid #bbf7d0}
+:root[data-december="on"] .info-item:nth-child(3) .info-icon{background:#fef3c7;color:#b45309;border:1px solid #fde68a}
+
+/* Tarjeta destacada de Especiales de Diciembre */
+.december-promo-banner{display:none;background:linear-gradient(135deg,#991b1b 0%,#14532d 62%,#0f3d24 100%);color:#fffdf7;border-radius:26px;padding:clamp(22px,3.4vw,36px);margin-bottom:clamp(28px,4vw,44px);border:2px solid #fbbf24;box-shadow:0 16px 36px rgba(20,83,45,.24);position:relative;overflow:hidden}
+:root[data-december="on"] .december-promo-banner{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.december-promo-content{flex:1 1 420px;min-width:0}
+.december-promo-tag{display:inline-flex;align-items:center;gap:6px;background:rgba(251,191,36,.2);border:1px solid #fbbf24;color:#fef08a;padding:5px 14px;border-radius:999px;font-size:clamp(.76rem,1.4vw,.88rem);font-weight:700;text-transform:uppercase;letter-spacing:.05em;margin-bottom:12px}
+.december-promo-content h3{font-size:clamp(1.38rem,2.6vw,2.1rem);color:#fef9c3;margin-bottom:10px;line-height:1.2;text-wrap:balance}
+.december-promo-content p{color:#ecfdf5;font-size:clamp(.96rem,1.7vw,1.08rem);line-height:1.6;margin-bottom:16px}
+.december-promo-highlights{display:flex;flex-wrap:wrap;gap:8px}
+.december-promo-pill{background:rgba(255,255,255,.14);border:1px solid rgba(254,240,138,.45);color:#fffdf7;padding:7px 13px;border-radius:12px;font-size:clamp(.84rem,1.5vw,.95rem);font-weight:600}
+.december-promo-cta{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:#fbbf24;color:#450a0a;font-weight:800;font-size:1.05rem;min-height:48px;padding:14px 28px;border-radius:999px;text-decoration:none;box-shadow:0 8px 20px rgba(0,0,0,.25);transition:transform .25s ease,background .25s ease;white-space:nowrap}
+.december-promo-cta:active{transform:scale(.98)}
+@media (hover: hover) and (pointer: fine){.december-promo-cta:hover{background:#f59e0b;transform:translateY(-3px)}}
+
+/* Etiquetas de temporada en las tarjetas de productos */
+.seasonal-tag{display:none;margin-bottom:12px;padding:4px 12px;border-radius:999px;font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;background:#dcfce7;color:#14532d;border:1px solid #16a34a}
+:root[data-december="on"] .seasonal-tag{display:inline-block}
+:root[data-december="on"] .product-card.seasonal-star{border:2px solid #dc2626;background:linear-gradient(180deg,#ffffff,#fef2f2)}
+
+:root[data-theme="dark"][data-december="on"]{--light:#0b1612;--dark:#f8fafc;--glass-bg:rgba(15,31,24,.94)}
+:root[data-theme="dark"][data-december="on"] .products-section{background:linear-gradient(135deg,#180e12,#0f2419,#151c28);border-top-color:#fbbf24}
+:root[data-theme="dark"][data-december="on"] .product-card,
+:root[data-theme="dark"][data-december="on"] .info-item{background:#13261f;border-color:#15803d}
+:root[data-theme="dark"][data-december="on"] .product-card.seasonal-star{background:linear-gradient(180deg,#261519,#13261f);border-color:#fbbf24}
+:root[data-theme="dark"][data-december="on"] .seasonal-tag{background:#14532d;color:#fef08a;border-color:#fbbf24}
+:root[data-theme="dark"][data-december="on"] .product-card h3,
+:root[data-theme="dark"][data-december="on"] .info-text h3,
+:root[data-theme="dark"][data-december="on"] .products-title{color:#fefce8}
+:root[data-theme="dark"][data-december="on"] .product-card p,
+:root[data-theme="dark"][data-december="on"] .info-text p,
+:root[data-theme="dark"][data-december="on"] .products-subtitle{color:#d1fae5}
+:root[data-theme="dark"][data-december="on"] .rating{color:#fbbf24}
+:root[data-theme="dark"][data-december="on"] .badge{background:linear-gradient(135deg,#991b1b,#14532d);color:#fef08a}
+
+/* Caída continua y suave de nieve */
+.december-scene{position:fixed;inset:0;z-index:900;pointer-events:none;overflow:hidden}
+.december-scene .flake{position:absolute;top:-8vh;left:var(--x);font-size:var(--s);color:#fff;opacity:0;text-shadow:0 0 6px rgba(255,255,255,.75);filter:drop-shadow(0 2px 4px rgba(15,23,42,.35));animation:snow-fall var(--dur) linear var(--delay) infinite;will-change:transform,opacity}
+@keyframes snow-fall{
+0%{transform:translate(0,0) rotate(0deg);opacity:0}
+10%{opacity:.9}
+35%{transform:translate(var(--sway),34vh) rotate(115deg)}
+65%{transform:translate(calc(var(--sway) * -1),70vh) rotate(235deg)}
+88%{opacity:.85}
+100%{transform:translate(var(--sway),112vh) rotate(360deg);opacity:0}
+}
+@media(prefers-reduced-motion:reduce){.december-scene,.light-bulb,.december-decoration span{animation:none!important}.december-scene{display:none}}
+
+.hero-cta-actions { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; justify-content: center; }
+        .hero-cta-actions .cta-button { padding: 13px 22px; font-size: 1rem; min-height: 48px; }
+        .hero-cta-actions .cta-maps { background: #334155; color: #fff; box-shadow: 0 8px 25px #0003; }
+        .hero-cta-actions .cta-maps:hover { background: #1e293b; }
+        #menu { scroll-margin-top: calc(24px + env(safe-area-inset-top, 0px)); }
+        @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+        .road-notice { display:flex; align-items:flex-start; gap:20px; width:min(1160px,calc(100% - 40px)); max-width:1160px; margin:clamp(28px,4.5vw,52px) auto 0; padding:clamp(20px,3vw,30px) clamp(18px,3.2vw,34px); border:2px solid #fb923c; border-left:8px solid #ea580c; border-radius:22px; background:#fff7ed; color:#431407; box-shadow:0 12px 30px #0002; }
+        .road-notice-icon { font-size:clamp(2rem,3.6vw,3rem); line-height:1; flex-shrink:0; }
+        .road-notice-label { font-size:clamp(.82rem,1.4vw,.96rem); text-transform:uppercase; font-weight:800; letter-spacing:.08em; color:#9a3412; }
+        .road-notice h2 { font-size:clamp(1.45rem,3.2vw,2.3rem); margin:6px 0 12px; color:#7c2d12; line-height:1.2; text-wrap:balance; }
+        .road-notice p { font-size:clamp(1rem,1.55vw,1.25rem); line-height:1.6; margin:10px 0; }
+        .phone-list { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; margin-top:16px; }
+        .phone-list a { display:flex; align-items:center; justify-content:center; min-height:48px; padding:10px 10px; text-align:center; font-size:.98rem; font-weight:700; font-variant-numeric:tabular-nums; color:#9f1239; background:#fff1f2; border:1px solid #fecdd3; border-radius:12px; text-decoration:none; transition:background .2s ease,transform .15s ease; }
+        .phone-list a:active { transform:scale(.98); }
+        .phone-list a:hover,.phone-list a:focus-visible { background:#ffe4e6; text-decoration:underline; }
+        .contact-info .info-text { min-width:0; width:100%; }
+        :root[data-theme="dark"] .road-notice { background:#302034; color:#fce7d1; border-color:#fdba74; border-left-color:#fb923c; }
+        :root[data-theme="dark"] .road-notice h2,:root[data-theme="dark"] .road-notice-label { color:#fdba74; }
+        :root[data-theme="dark"] .phone-list a { background:#39243e; color:#ffe4e6; border-color:#a78bfa; }
+        :root[data-theme="dark"] .phone-list a:hover { background:#4c3151; }
+
+        /* Botón flotante de música (Play / Pausa) */
+        .music-toggle {
+            position: fixed;
+            bottom: max(16px, calc(env(safe-area-inset-bottom, 0px) + 10px));
+            right: max(16px, calc(env(safe-area-inset-right, 0px) + 10px));
+            z-index: 1000;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            min-height: 44px;
+            background: #fff;
+            color: #881337;
+            border: 2px solid #be123c;
+            border-radius: 999px;
+            padding: 10px 18px;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: 700;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+            transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+        }
+        .music-toggle:active {
+            transform: scale(0.97);
+        }
+        @media (hover: hover) and (pointer: fine) {
+            .music-toggle:hover,
+            .theme-toggle:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 10px 24px rgba(0, 0, 0, 0.3);
+            }
+        }
+        .music-toggle:focus-visible {
+            outline: 3px solid #facc15;
+            outline-offset: 3px;
+        }
+        .music-toggle.is-playing {
+            background: linear-gradient(135deg, #dc2626, #991b1b);
+            color: #fef9c3;
+            border-color: #fbbf24;
+            animation: music-pulse 2.4s ease-in-out infinite;
+        }
+        @keyframes music-pulse {
+            0%, 100% { box-shadow: 0 6px 20px rgba(220, 38, 38, 0.35), 0 0 0 0 rgba(251, 191, 36, 0.45); }
+            50% { box-shadow: 0 6px 24px rgba(220, 38, 38, 0.45), 0 0 0 8px rgba(251, 191, 36, 0); }
+        }
+        :root[data-december="on"] .music-toggle:not(.is-playing) {
+            background: #14532d;
+            color: #fef9c3;
+            border-color: #fbbf24;
+        }
+        :root[data-theme="dark"] .music-toggle:not(.is-playing) {
+            background: #1e293b;
+            color: #fff;
+            border-color: #fda4af;
+        }
+        :root[data-theme="dark"][data-december="on"] .music-toggle:not(.is-playing) {
+            background: #14532d;
+            color: #fef9c3;
+            border-color: #fbbf24;
+        }
+
+        /* ==========================================================================
+           Optimización Multi-Dispositivo: Tablets (iPad/Android), iPhone, Android y PC
+           ========================================================================== */
+
+        /* Tablets y laptops compactas (641px - 1024px) */
+        @media (max-width: 1024px) {
+            .content-section {
+                grid-template-columns: 1fr;
+                gap: 32px;
+                padding: 48px max(22px, env(safe-area-inset-right, 22px)) 52px max(22px, env(safe-area-inset-left, 22px));
+            }
+
+            .info-grid {
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 18px;
+            }
+
+            .info-item.contact-info {
+                grid-column: 1 / -1;
+            }
+
+            .contact-info .phone-list {
+                grid-template-columns: repeat(4, minmax(0, 1fr));
+            }
+
+            .map-container {
+                height: 390px;
+            }
+
+            .products-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 20px;
+            }
+
+            footer {
+                padding-bottom: calc(78px + env(safe-area-inset-bottom, 0px));
+            }
+        }
+
+        @media (max-width: 820px) {
+            .contact-info .phone-list {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .december-promo-content {
+                flex: 1 1 100%;
+            }
+        }
+
+        /* Optimización GPU para nieve en pantallas táctiles / móviles */
+        @media (max-width: 768px), (pointer: coarse) {
+            .december-scene .flake:nth-child(even) {
+                display: none;
+            }
+
+            .december-scene .flake {
+                filter: none;
+                will-change: transform;
+            }
+        }
+
+        /* Celulares Android e iPhone (<= 640px) */
+        @media (max-width: 640px) {
+            .hero {
+                min-height: 62vh;
+                min-height: clamp(460px, 68svh, 640px);
+                padding: calc(96px + env(safe-area-inset-top, 0px)) max(14px, env(safe-area-inset-right, 14px)) 34px max(14px, env(safe-area-inset-left, 14px));
+            }
+
+            .glass-card {
+                border-radius: 24px;
+                padding: 26px 18px;
+            }
+
+            .december-decoration {
+                top: calc(46px + env(safe-area-inset-top, 0px));
+                font-size: 22px;
+            }
+
+            .light-bulb {
+                width: 11px;
+                height: 17px;
+            }
+
+            .road-notice {
+                width: calc(100% - 28px);
+                margin: 26px auto 0;
+                padding: 20px 16px;
+                gap: 10px;
+                flex-direction: column;
+                border-radius: 18px;
+            }
+
+            .content-section {
+                padding: 36px max(14px, env(safe-area-inset-right, 14px)) 44px max(14px, env(safe-area-inset-left, 14px));
+                gap: 24px;
+            }
+
+            .info-grid {
+                grid-template-columns: 1fr;
+                gap: 14px;
+            }
+
+            .info-item {
+                padding: 18px 16px;
+                gap: 14px;
+                align-items: flex-start;
+                border-radius: 18px;
+            }
+
+            .info-icon {
+                width: 48px;
+                height: 48px;
+                font-size: 1.45rem;
+            }
+
+            .info-text h3 {
+                font-size: 1.15rem;
+            }
+
+            .info-text p {
+                font-size: 0.98rem;
+            }
+
+            .map-wrapper {
+                padding: 8px;
+                border-radius: 22px;
+            }
+
+            .map-container {
+                height: 300px;
+                border-radius: 16px;
+            }
+
+            .products-section {
+                padding: 48px max(14px, env(safe-area-inset-right, 14px)) 52px max(14px, env(safe-area-inset-left, 14px));
+            }
+
+            .december-promo-banner {
+                padding: 22px 18px;
+                border-radius: 20px;
+                gap: 18px;
+            }
+
+            .december-promo-cta {
+                width: 100%;
+                padding: 13px 20px;
+                font-size: 1rem;
+            }
+
+            .products-grid {
+                grid-template-columns: 1fr;
+                gap: 14px;
+            }
+
+            .product-card {
+                padding: 26px 20px;
+                border-radius: 20px;
+            }
+
+            .product-emoji {
+                font-size: 2.9rem;
+                margin-bottom: 12px;
+            }
+
+            footer {
+                font-size: 0.94rem;
+                padding: 30px max(16px, env(safe-area-inset-right, 16px)) calc(84px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 16px));
+            }
+        }
+
+        /* Celulares compactos (iPhone SE, Android pequeños <= 480px) */
+        @media (max-width: 480px) {
+            .hero-cta-actions {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .hero-cta-actions .cta-button {
+                width: 100%;
+                padding: 13px 18px;
+                font-size: 0.98rem;
+            }
+
+            .theme-toggle {
+                padding: 8px 13px;
+                font-size: 13.5px;
+                min-height: 42px;
+            }
+
+            .music-toggle {
+                padding: 9px 14px;
+                font-size: 13.5px;
+                min-height: 44px;
+            }
+        }
+
+        @media (max-width: 419px) {
+            .contact-info .phone-list {
+                grid-template-columns: 1fr;
+            }
+
+            .christmas-lights .light-bulb:nth-child(3n) {
+                display: none;
+            }
+        }
+
+        /* Celulares en orientación horizontal (Landscape) */
+        @media (max-height: 500px) and (orientation: landscape) {
+            .hero {
+                min-height: auto;
+                padding: calc(74px + env(safe-area-inset-top, 0px)) max(20px, env(safe-area-inset-right, 20px)) 28px max(20px, env(safe-area-inset-left, 20px));
+            }
+
+            .december-decoration {
+                display: none !important;
+            }
+
+            .glass-card {
+                padding: 22px 24px;
+            }
+
+            .map-container {
+                height: 240px;
+            }
+        }
+
+        @media(prefers-reduced-motion:reduce) {
+            .music-toggle.is-playing { animation: none; }
+        }
+
+        /* Acumulación de nieve inferior y duende limpiador con pala */
+        .snow-elf-stage {
+            display: none;
+            position: fixed;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            z-index: 920;
+            pointer-events: none;
+            overflow: hidden;
+        }
+        :root[data-december="on"] .snow-elf-stage {
+            display: block;
+        }
+        .snow-elf-canvas {
+            display: block;
+            width: 100%;
+            pointer-events: none;
+        }
+        .snow-elf-safe-probe {
+            position: absolute;
+            height: 0;
+            padding-bottom: env(safe-area-inset-bottom, 0px);
+            pointer-events: none;
+        }
+</style>
+<script>try{if(localStorage.getItem('gavilanes-theme')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}</script><script>document.documentElement.dataset.december='on';</script></head>
+
+<body><div class="december-scene" aria-hidden="true"><span class="flake" style="--x:4vw;--s:18px;--dur:17.5s;--delay:-3.8s;--sway:4vw">❄&#xFE0E;</span><span class="flake" style="--x:9vw;--s:14px;--dur:20.5s;--delay:-11.4s;--sway:-3vw">❅</span><span class="flake" style="--x:14vw;--s:24px;--dur:16.0s;--delay:-2.4s;--sway:5vw">❆</span><span class="flake" style="--x:19vw;--s:16px;--dur:19.0s;--delay:-8.8s;--sway:-4vw">❅</span><span class="flake" style="--x:24vw;--s:22px;--dur:17.0s;--delay:-13.2s;--sway:6vw">❄&#xFE0E;</span><span class="flake" style="--x:29vw;--s:15px;--dur:22.0s;--delay:-6.5s;--sway:-5vw">❅</span><span class="flake" style="--x:34vw;--s:26px;--dur:15.5s;--delay:-1.7s;--sway:4vw">❆</span><span class="flake" style="--x:39vw;--s:17px;--dur:19.8s;--delay:-10.4s;--sway:-3vw">❅</span><span class="flake" style="--x:44vw;--s:20px;--dur:18.0s;--delay:-14.8s;--sway:5vw">❄&#xFE0E;</span><span class="flake" style="--x:49vw;--s:13px;--dur:21.2s;--delay:-5.1s;--sway:-4vw">❅</span><span class="flake" style="--x:54vw;--s:25px;--dur:16.4s;--delay:-11.0s;--sway:6vw">❆</span><span class="flake" style="--x:59vw;--s:18px;--dur:18.8s;--delay:-3.0s;--sway:-5vw">❅</span><span class="flake" style="--x:64vw;--s:22px;--dur:17.2s;--delay:-7.9s;--sway:4vw">❄&#xFE0E;</span><span class="flake" style="--x:69vw;--s:15px;--dur:21.6s;--delay:-14.4s;--sway:-3vw">❅</span><span class="flake" style="--x:74vw;--s:27px;--dur:15.8s;--delay:-5.7s;--sway:5vw">❆</span><span class="flake" style="--x:79vw;--s:16px;--dur:19.4s;--delay:-9.5s;--sway:-4vw">❅</span><span class="flake" style="--x:84vw;--s:21px;--dur:16.8s;--delay:-0.9s;--sway:6vw">❄&#xFE0E;</span><span class="flake" style="--x:89vw;--s:14px;--dur:20.8s;--delay:-12.4s;--sway:-3vw">❅</span><span class="flake" style="--x:94vw;--s:23px;--dur:16.6s;--delay:-4.4s;--sway:4vw">❆</span><span class="flake" style="--x:7vw;--s:20px;--dur:18.4s;--delay:-7.3s;--sway:5vw">❆</span><span class="flake" style="--x:16vw;--s:13px;--dur:22.4s;--delay:-15.6s;--sway:-4vw">❅</span><span class="flake" style="--x:27vw;--s:19px;--dur:17.8s;--delay:-3.3s;--sway:3vw">❄&#xFE0E;</span><span class="flake" style="--x:37vw;--s:24px;--dur:16.2s;--delay:-11.3s;--sway:-5vw">❆</span><span class="flake" style="--x:47vw;--s:16px;--dur:20.0s;--delay:-6.8s;--sway:4vw">❅</span><span class="flake" style="--x:57vw;--s:14px;--dur:21.8s;--delay:-13.8s;--sway:-3vw">❅</span><span class="flake" style="--x:67vw;--s:21px;--dur:17.0s;--delay:-1.5s;--sway:5vw">❄&#xFE0E;</span><span class="flake" style="--x:77vw;--s:18px;--dur:19.2s;--delay:-8.4s;--sway:-4vw">❆</span><span class="flake" style="--x:87vw;--s:25px;--dur:16.3s;--delay:-5.3s;--sway:6vw">❄&#xFE0E;</span><span class="flake" style="--x:96vw;--s:15px;--dur:20.4s;--delay:-10.8s;--sway:-3vw">❅</span><span class="flake" style="--x:12vw;--s:28px;--dur:15.2s;--delay:-6.1s;--sway:4vw">❆</span><span class="flake" style="--x:52vw;--s:23px;--dur:17.4s;--delay:-13.0s;--sway:-5vw">❄&#xFE0E;</span><span class="flake" style="--x:82vw;--s:17px;--dur:18.9s;--delay:-2.0s;--sway:3vw">❆</span></div>
+<button type="button" id="themeToggle" class="theme-toggle" aria-label="Activar tema oscuro" aria-pressed="false">🌙 Modo oscuro</button>
+<audio id="bgMusic" src="musica_navidad.mp3" loop preload="none"></audio>
+<button type="button" id="musicToggle" class="music-toggle" aria-label="Reproducir música de fondo" aria-pressed="false">▶️ Música</button>
+
+    <header class="hero">
+        <div class="christmas-lights" aria-hidden="true">
+            <span class="light-bulb" style="--bulb-color:#ef4444"></span>
+            <span class="light-bulb" style="--bulb-color:#fbbf24"></span>
+            <span class="light-bulb" style="--bulb-color:#22c55e"></span>
+            <span class="light-bulb" style="--bulb-color:#38bdf8"></span>
+            <span class="light-bulb" style="--bulb-color:#ef4444"></span>
+            <span class="light-bulb" style="--bulb-color:#fbbf24"></span>
+            <span class="light-bulb" style="--bulb-color:#22c55e"></span>
+            <span class="light-bulb" style="--bulb-color:#f8fafc"></span>
+            <span class="light-bulb" style="--bulb-color:#ef4444"></span>
+            <span class="light-bulb" style="--bulb-color:#fbbf24"></span>
+            <span class="light-bulb" style="--bulb-color:#22c55e"></span>
+            <span class="light-bulb" style="--bulb-color:#38bdf8"></span>
+        </div>
+        <div class="december-decoration" aria-hidden="true"><span>🎄</span><span>❄️</span><span>⭐</span><span>🔔</span><span>🎁</span><span>🎄</span></div>
+        <div class="glass-card">
+            <span class="badge">🎄 Temporada de Diciembre • Posadas y Navidad ✨</span>
+            <h1>Los Gavilanes</h1>
+            <div class="rating">
+                ⭐⭐⭐⭐ 4.3 (80 reseñas)
+            </div>
+            <p class="description">
+                Rosticería &quot;Los Gavilanes&quot; — Sabor, tradición y calidez para tus posadas, cenas navideñas y reuniones de fin de año
+            </p>
+            <div class="hero-cta-actions">
+                <a href="#menu" class="cta-button">🍗 Ver menú navideño</a>
+                <a href="https://maps.app.goo.gl/VkP6N3KNesrVycSb7" target="_blank" rel="noopener noreferrer" class="cta-button cta-maps">📍 Ver en Maps</a>
+            </div>
+        </div>
+    </header>
+
+    <div class="december-ribbon">🎄 ¡Felices Fiestas en Los Gavilanes! Pollo rostizado y piernas de pavo doraditas para tus posadas, Nochebuena y cenas de diciembre ✨🔔</div>
+    <aside class="road-notice" aria-labelledby="road-notice-title">
+        <div class="road-notice-icon" aria-hidden="true">📢</div>
+        <div>
+            <span class="road-notice-label">Aviso importante a nuestros clientes</span>
+            <h2 id="road-notice-title">🚧 Obras en Avenida Juárez</h2>
+            <p>Por las obras del colector municipal, en los próximos días la Avenida Juárez, donde se encuentra nuestro local, permanecerá cerrada.</p>
+            <p><strong>¡Seguimos abiertos y dando servicio!</strong> Si no puedes llegar a nuestra rosticería, llámanos y nosotros vamos hasta ti.</p>
+        </div>
+    </aside>
+    <main class="content-section">
+        <div class="info-grid">
+            <div class="info-item">
+                <div class="info-icon">📍</div>
+                <div class="info-text">
+                    <h3>Ubicación</h3>
+                    <p>Av. Juárez, Central, 55790<br>Santa Ana Nextlalpan, Méx.</p>
+                </div>
+            </div>
+            <div class="info-item">
+                <div class="info-icon">🛵</div>
+                <div class="info-text">
+                    <h3>Nuestros Servicios</h3>
+                    <p>Contamos con entrega a domicilio sin complicaciones y servicio de comida para llevar. ¡Rápido y
+                        caliente!</p>
+                </div>
+            </div>
+
+            <div class="info-item contact-info">
+                <div class="info-icon" aria-hidden="true">☎️</div>
+                <div class="info-text">
+                    <h3>Teléfonos de contacto</h3>
+                    <p>Comunícate a nuestras líneas fijas para consultas y servicio a domicilio:</p>
+                    <div class="phone-list">
+                        <a href="tel:+525589675290">55 89 67 52 90</a>
+                        <a href="tel:+525659437761">56 59 43 77 61</a>
+                        <a href="tel:+525549115290">55 49 11 52 90</a>
+                        <a href="tel:+525549117979">55 49 11 79 79</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="map-wrapper">
+            <div class="map-container">
+                <iframe
+                    src="https://maps.google.com/maps?q=Rosticería+Los+Gavilanes,+Av.+Juárez,+Central,+Nextlalpan&t=&z=15&ie=UTF8&iwloc=&output=embed"
+                    allowfullscreen="" loading="lazy" referrerpolicy="no-referrer" title="Ubicación de Rosticería Los Gavilanes">
+                </iframe>
+            </div>
+        </div>
+    </main>
+
+    <!-- Sección de productos -->
+    <section class="products-section" id="menu">
+        <div class="products-inner">
+            <h2 class="products-title">🎄 Nuestros Productos</h2>
+            <p class="products-subtitle">El sabor tradicional que reúne a la familia en posadas y fiestas de diciembre</p>
+
+            <div class="december-promo-banner">
+                <div class="december-promo-content">
+                    <span class="december-promo-tag">🎄 Especiales de Diciembre • Posadas y Fin de Año</span>
+                    <h3>✨ ¡Arma tu cena navideña y posadas sin complicarte!</h3>
+                    <p>Para tus posadas, Nochebuena, Navidad y reuniones de fin de año, consiente a los tuyos con nuestro pollo recién rostizado y nuestras tradicionales piernas de pavo.</p>
+                    <div class="december-promo-highlights">
+                        <span class="december-promo-pill">🍗 Pollo dorado al punto</span>
+                        <span class="december-promo-pill">🦃 Piernas de pavo para la cena</span>
+                        <span class="december-promo-pill">🛵 Envío rápido a domicilio</span>
+                    </div>
+                </div>
+                <a href="tel:+525589675290" class="december-promo-cta">☎️ Haz tu pedido navideño</a>
+            </div>
+
+            <div class="products-grid">
+                <div class="product-card seasonal-star">
+                    <span class="seasonal-tag">🎄 Ideal para posadas</span>
+                    <div class="product-emoji">🍗</div>
+                    <h3>Pollo Rostizado</h3>
+                    <p>Entero, medio o por pieza. Jugoso y dorado al punto.</p>
+                </div>
+                <div class="product-card seasonal-star">
+                    <span class="seasonal-tag">⭐ Estrella de Navidad</span>
+                    <div class="product-emoji">🦃</div>
+                    <h3>Piernas de Pavo</h3>
+                    <p>Grandes, sabrosas y perfectas para compartir en familia.</p>
+                </div>
+                <div class="product-card">
+                    <span class="seasonal-tag">🔔 Clásico para botanear</span>
+                    <div class="product-emoji">🍖</div>
+                    <h3>Pescuesos</h3>
+                    <p>Una delicia rostizada, ideal para botanear o acompañar.</p>
+                </div>
+                <div class="product-card">
+                    <div class="product-emoji">🫓</div>
+                    <h3>Tortillas</h3>
+                    <p>Frescas y hechas al momento, el complemento perfecto.</p>
+                </div>
+                <div class="product-card">
+                    <div class="product-emoji">🥤</div>
+                    <h3>Refrescos</h3>
+                    <p>Variedad de bebidas frías para acompañar tu compra.</p>
+                </div>
+                <div class="product-card">
+                    <div class="product-emoji">➕</div>
+                    <h3>Y mucho más</h3>
+                    <p>Pregunta por nuestras promociones y productos del día.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-logo">Rosticería Los Gavilanes</div>
+        &copy; 2026 Todos los derechos reservados. ¡Felices Fiestas! 🎄✨
+    </footer>
+
+<script>
+(()=>{const b=document.getElementById('themeToggle');function setTheme(dark){if(dark)document.documentElement.dataset.theme='dark';else delete document.documentElement.dataset.theme;b.textContent=dark?'☀️ Modo claro':'🌙 Modo oscuro';b.setAttribute('aria-label',dark?'Activar tema claro':'Activar tema oscuro');b.setAttribute('aria-pressed',String(dark))}setTheme(document.documentElement.dataset.theme==='dark');b.addEventListener('click',()=>{const dark=document.documentElement.dataset.theme!=='dark';setTheme(dark);try{localStorage.setItem('gavilanes-theme',dark?'dark':'light')}catch(e){}})})();
+(()=>{
+    const audio = document.getElementById('bgMusic');
+    const btn = document.getElementById('musicToggle');
+    if (!audio || !btn) return;
+    audio.volume = 0.5;
+    let userPaused = false;
+
+    function updateUI(playing) {
+        btn.classList.toggle('is-playing', playing);
+        btn.textContent = playing ? '⏸️ Pausar música' : '▶️ Música';
+        btn.setAttribute('aria-label', playing ? 'Pausar música de fondo' : 'Reproducir música de fondo');
+        btn.setAttribute('aria-pressed', String(playing));
+    }
+
+    audio.addEventListener('play', () => updateUI(true));
+    audio.addEventListener('pause', () => updateUI(false));
+
+    function tryAutoplay() {
+        if (userPaused || !audio.paused) return;
+        const p = audio.play();
+        if (p && typeof p.then === 'function') {
+            p.then(() => {
+                removeUnlockListeners();
+            }).catch(() => {
+                updateUI(false);
+            });
+        }
+    }
+
+    function onFirstInteraction(e) {
+        if (userPaused || e.target === btn || btn.contains(e.target)) return;
+        tryAutoplay();
+    }
+
+    function removeUnlockListeners() {
+        document.removeEventListener('pointerdown', onFirstInteraction);
+        document.removeEventListener('keydown', onFirstInteraction);
+    }
+
+    document.addEventListener('pointerdown', onFirstInteraction);
+    document.addEventListener('keydown', onFirstInteraction);
+
+    btn.addEventListener('click', () => {
+        removeUnlockListeners();
+        if (audio.paused) {
+            userPaused = false;
+            audio.play().catch(() => updateUI(false));
+        } else {
+            userPaused = true;
+            audio.pause();
+        }
+    });
+
+    tryAutoplay();
+})();
+</script><script src="snow-elf.js" defer></script></body>
+
+</html>
